@@ -42,7 +42,7 @@
 
   <dialog id="purchaseDialog">
     <form id="purchaseForm" method="dialog">
-      <div class="dialog-head"><div><div class="eyebrow">NEW ENTRY</div><h2>Record purchase</h2></div><button type="button" class="close" id="closeDialog">×</button></div>
+      <div class="dialog-head"><div><div class="eyebrow" id="entryEyebrow">NEW ENTRY</div><h2 id="entryTitle">Record purchase</h2></div><button type="button" class="close" id="closeDialog">×</button></div>
       <label>Purchase date<input id="date" type="date" required></label>
       <label>Item name<input id="item" type="text" placeholder="e.g. Chicken, rice, detergent" required maxlength="90"></label>
       <label>Category<select id="category" required></select></label>
@@ -59,7 +59,7 @@
       </div></fieldset>
       <label>Store / platform (optional)<input id="source" type="text" placeholder="e.g. Local market, BigBasket"></label>
       <label>Notes (optional)<input id="notes" type="text" placeholder="Additional details"></label>
-      <button class="primary-button" type="submit">Save purchase</button>
+      <button class="primary-button" id="savePurchaseButton" type="submit">Save purchase</button>
     </form>
   </dialog>
 
