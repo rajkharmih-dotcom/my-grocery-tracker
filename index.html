@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173b35">
+  <title>My Grocery Tracker</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><div class="eyebrow">PERSONAL HOUSEHOLD LEDGER</div><h1>Grocery Tracker</h1></div>
+    <div class="header-actions"><button id="driveButton" class="drive-button" type="button">Connect Drive</button><button id="monthButton" class="month-button" aria-label="Choose month">This month ▾</button></div>
+  </header>
+
+  <main>
+    <section class="summary-grid">
+      <article class="total-card">
+        <div class="muted-light">MONTHLY SPEND</div>
+        <div class="total" id="monthlyTotal">₹0.00</div>
+        <div class="muted-light" id="purchaseCount">0 purchases recorded</div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-label">ONLINE</div><strong id="onlineTotal">₹0</strong>
+        <div class="metric-label">STORE</div><strong id="storeTotal">₹0</strong>
+      </article>
+    </section>
+
+    <section class="section-head"><div><h2>Category breakdown</h2><p>Current month · automatically updated</p></div></section>
+    <section id="categoryList" class="category-list"></section>
+
+    <section class="section-head transactions-head"><div><h2>Recent purchases</h2><p>Your latest entries for this month</p></div><button class="text-button" id="viewAll">View all</button></section>
+    <section id="recentList" class="recent-list"></section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="dashboard"><span>⌂</span>Overview</button>
+    <button class="add-nav" id="addPurchase"><span>＋</span> Add purchase</button>
+    <button class="nav-item" id="historyButton"><span>▤</span>History</button>
+  </nav>
+
+  <dialog id="purchaseDialog">
+    <form id="purchaseForm" method="dialog">
+      <div class="dialog-head"><div><div class="eyebrow">NEW ENTRY</div><h2>Record purchase</h2></div><button type="button" class="close" id="closeDialog">×</button></div>
+      <label>Purchase date<input id="date" type="date" required></label>
+      <label>Item name<input id="item" type="text" placeholder="e.g. Chicken, rice, detergent" required maxlength="90"></label>
+      <label>Category<select id="category" required></select></label>
+      <button type="button" class="inline-action" id="manageCategories">＋ Manage categories</button>
+      <div class="two-col">
+        <label>Quantity<input id="quantity" type="number" min="0.001" step="any" placeholder="2" required></label>
+        <label>Unit<select id="unit"><option>kg</option><option>g</option><option>litre</option><option>ml</option><option>packet</option><option>piece</option><option>dozen</option><option>bottle</option><option>cylinder</option><option>other</option></select></label>
+      </div>
+      <label>Rate (₹ per unit)<input id="rate" type="number" min="0" step="0.01" placeholder="240" required></label>
+      <div class="amount-preview"><span>Calculated amount</span><strong id="amountPreview">₹0.00</strong></div>
+      <fieldset><legend>Purchase channel</legend><div class="choice-row">
+        <label class="choice"><input type="radio" name="channel" value="Store" checked><span>Store</span></label>
+        <label class="choice"><input type="radio" name="channel" value="Online"><span>Online</span></label>
+      </div></fieldset>
+      <label>Store / platform (optional)<input id="source" type="text" placeholder="e.g. Local market, BigBasket"></label>
+      <label>Notes (optional)<input id="notes" type="text" placeholder="Additional details"></label>
+      <button class="primary-button" type="submit">Save purchase</button>
+    </form>
+  </dialog>
+
+  <dialog id="categoryDialog">
+    <div class="dialog-head"><div><div class="eyebrow">PERSONALISE YOUR LEDGER</div><h2>Manage categories</h2></div><button class="close" id="closeCategories">×</button></div>
+    <p class="helper">Add categories or rename/remove ones you no longer use. Existing purchase records keep their original category labels.</p>
+    <div id="manageCategoryList" class="manage-category-list"></div>
+    <div class="add-category-row"><input id="newCategoryName" maxlength="60" placeholder="New category name"><button type="button" id="addCategory" class="small-primary">Add</button></div>
+    <button type="button" class="secondary-button" id="doneCategories">Done</button>
+  </dialog>
+  <dialog id="historyDialog">
+    <div class="dialog-head"><div><div class="eyebrow">PURCHASE LOG</div><h2>All purchases</h2></div><button class="close" id="closeHistory">×</button></div>
+    <div class="history-tools"><input id="historySearch" placeholder="Search item or category"><input id="historyMonth" type="month"></div>
+    <div id="historyList" class="history-list"></div>
+    <button class="secondary-button" id="exportCsv">Export CSV</button>
+  </dialog>
+  <div id="toast" role="status" class="toast"></div>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
